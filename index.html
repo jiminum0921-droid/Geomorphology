@@ -82,6 +82,27 @@ header p{font-size:0.7rem;opacity:0.75;margin-top:2px;}
 .explain-step{display:flex;gap:6px;margin-bottom:6px;align-items:flex-start;}
 .explain-num{min-width:19px;height:19px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;flex-shrink:0;margin-top:1px;}
 .explain-text{font-size:0.7rem;color:#2a4a60;line-height:1.6;}
+.explain-inner{
+  padding:9px;
+}
+.explain-title{
+  font-size:0.68rem;
+  margin-bottom:6px;
+}
+.explain-step{
+  gap:5px;
+  margin-bottom:5px;
+}
+.explain-num{
+  min-width:18px;
+  height:18px;
+  font-size:0.58rem;
+}
+.explain-text{
+  font-size:0.67rem;
+  line-height:1.5;
+}
+
 .btn-row{display:flex;gap:6px;margin-top:9px;}
 .btn{flex:1;padding:9px;border:none;border-radius:8px;font-family:'Noto Sans KR',sans-serif;font-size:0.76rem;font-weight:700;cursor:pointer;}
 .btn-retry{background:#eef4fa;color:#4a6070;border:1.5px solid #c0d4e4;}
@@ -172,18 +193,18 @@ header p{font-size:0.7rem;opacity:0.75;margin-top:2px;}
 /* ── 카드 일러스트 */
 .card-illust{
   width:100%;
-  background:#f8fbfe;
-  border-bottom:1px solid #e8f0f8;
+  background:#f0f6ff;
+  border-bottom:1px solid #dce8f4;
   border-radius:8px 8px 0 0;
   overflow:hidden;
-  padding:6px 8px 4px;
+  padding:8px 10px 6px;
   display:flex;
   align-items:center;
   justify-content:center;
 }
 .card-illust svg{
   width:100%;
-  max-width:100px;
+  max-width:180px;
   height:auto;
   display:block;
 }
@@ -194,10 +215,78 @@ header p{font-size:0.7rem;opacity:0.75;margin-top:2px;}
   gap:0;
 }
 .step-card .card-body{
-  display:flex;align-items:center;gap:6px;
-  padding:7px 9px;
+  display:flex;align-items:flex-start;gap:6px;
+  padding:7px 10px 8px;
+  font-size:0.72rem;
+  line-height:1.55;
 }
-.step-card .drag-icon{color:#aabbcc;font-size:0.82rem;flex-shrink:0;}
+.step-card .drag-icon{color:#aabbcc;font-size:0.82rem;flex-shrink:0;margin-top:1px;}
+/* ── 슬롯 2열 그리드 */
+.slots{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px;
+  margin-bottom:8px;
+}
+/* ── 카드 뱅크 2열 그리드 */
+.cards-pool{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px;
+}
+/* 카드 세로 구조 유지하되 컴팩트하게 */
+.card-illust{
+  padding:5px 6px 3px;
+}
+.step-card .card-body{
+  padding:5px 7px 6px;
+  font-size:0.68rem;
+  line-height:1.5;
+}
+.slot{
+  min-height:44px;
+  padding:5px 7px;
+}
+.slot-num{
+  min-width:20px;
+  height:20px;
+  font-size:0.65rem;
+}
+.slot-content{
+  font-size:0.68rem;
+  line-height:1.4;
+}
+.slot-empty{
+  font-size:0.64rem;
+}
+.bank-label{
+  font-size:0.63rem;
+  margin-bottom:4px;
+  margin-top:4px;
+}
+.sort-title{
+  font-size:0.78rem;
+  margin-bottom:2px;
+}
+.sort-sub{
+  font-size:0.64rem;
+  margin-bottom:7px;
+}
+.btn{
+  padding:8px;
+  font-size:0.72rem;
+}
+.btn-row{
+  gap:5px;
+  margin-top:7px;
+}
+.result-bar{
+  font-size:0.72rem;
+}
+.result-bar.show{
+  padding:9px;
+}
+
 
 #tc{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%) scale(1.05);display:none;background:#fff;border:1.5px solid #2e7eb8;border-radius:9px;padding:7px 10px;width:190px;box-shadow:0 6px 20px rgba(10,37,64,0.22);font-size:0.7rem;color:#2a3a4a;line-height:1.5;}
 </style>
@@ -346,78 +435,85 @@ header p{font-size:0.7rem;opacity:0.75;margin-top:2px;}
           <div class="cards-pool" id="bank-1">
           <div class="step-card" id="card-1-3" draggable="true" data-page="1" data-step="3"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="36" width="80" height="16" fill="#5ba4cf" opacity="0.7"/>
-  <rect x="5" y="20" width="70" height="20" fill="#b5a08a" rx="2"/>
-  <rect x="5" y="28" width="70" height="8" fill="#8a7060" rx="1" opacity="0.7"/>
-  <path d="M5 36 Q20 30 35 36 Q50 30 65 36 Q72 33 75 36" fill="none" stroke="#3a8ab8" stroke-width="1.5"/>
-  <text x="40" y="12" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">암석 노출·침식 시작</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="58" width="160" height="32" fill="#5ba4cf" opacity="0.6"/>
+  <rect x="10" y="30" width="140" height="32" fill="#b5a08a" rx="3"/>
+  <rect x="10" y="42" width="140" height="12" fill="#8a7060" rx="2" opacity="0.6"/>
+  <path d="M10 58 Q40 50 80 58 Q120 50 150 58" fill="none" stroke="#3a8ab8" stroke-width="2.5"/>
+  <text x="80" y="18" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">해수면 낮아짐</text>
+  <text x="80" y="28" text-anchor="middle" font-size="10" fill="#3a8ab8" font-family="sans-serif">암석 노출·침식 시작</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>해수면이 낮아지면서 암석이 드러나고 바람·파도에 의한 침식이 시작된다</div>
           </div>
           <div class="step-card" id="card-1-6" draggable="true" data-page="1" data-step="6"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="32" width="80" height="20" fill="#5ba4cf" opacity="0.6"/>
-  <rect x="0" y="10" width="18" height="42" fill="#b5a08a" rx="2"/>
-  <rect x="32" y="16" width="16" height="36" fill="#b5a08a" rx="2"/>
-  <path d="M20 32 Q28 26 32 32" fill="none" stroke="#3a8ab8" stroke-width="1.2" opacity="0.5"/>
-  <text x="40" y="10" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">시스택 완성</text>
-  <path d="M40 12 L40 16" stroke="#555" stroke-width="1" opacity="0.5"/>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="52" width="160" height="38" fill="#5ba4cf" opacity="0.55"/>
+  <rect x="0" y="16" width="36" height="74" fill="#b5a08a" rx="3"/>
+  <rect x="62" y="28" width="32" height="62" fill="#b5a08a" rx="3"/>
+  <rect x="62" y="28" width="32" height="6" fill="#6ab04c" rx="2"/>
+  <text x="78" y="22" text-anchor="middle" font-size="9" fill="#1a4a6e" font-family="sans-serif">시스택</text>
+  <path d="M44 56 Q54 48 62 56" fill="none" stroke="#3a8ab8" stroke-width="2" opacity="0.6"/>
+  <text x="110" y="38" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">시스택 완성!</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>아치 천장이 무너지면서 바다 위에 고립된 기둥(시스택)이 완성된다</div>
           </div>
           <div class="step-card" id="card-1-1" draggable="true" data-page="1" data-step="1"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="32" width="80" height="20" fill="#5ba4cf"/>
-  <rect x="0" y="40" width="80" height="12" fill="#e8c98a"/>
-  <ellipse cx="40" cy="40" rx="18" ry="4" fill="#b5a08a" opacity="0.5"/>
-  <text x="40" y="22" text-anchor="middle" font-size="7" fill="#3a8ab8" font-family="sans-serif">얕은 바다</text>
-  <path d="M20 33 Q30 30 40 33 Q50 30 60 33" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.6"/>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="55" width="160" height="35" fill="#5ba4cf"/>
+  <rect y="70" width="160" height="20" fill="#e8c98a" opacity="0.7"/>
+  <path d="M10 56 Q40 48 80 56 Q120 48 150 56" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <ellipse cx="80" cy="70" rx="30" ry="5" fill="#b5a08a" opacity="0.5"/>
+  <text x="80" y="36" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">얕은 바다</text>
+  <text x="80" y="50" text-anchor="middle" font-size="10" fill="#3a8ab8" font-family="sans-serif">모래 퇴적 →사암</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>얕은 바다에 모래가 쌓이고 굳어져 단단한 사암이 된다</div>
           </div>
           <div class="step-card" id="card-1-5" draggable="true" data-page="1" data-step="5"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="32" width="80" height="20" fill="#5ba4cf" opacity="0.6"/>
-  <rect x="0" y="10" width="22" height="42" fill="#b5a08a" rx="2"/>
-  <rect x="58" y="10" width="22" height="42" fill="#b5a08a" rx="2"/>
-  <path d="M22 24 Q40 8 58 24" fill="#b5a08a" stroke="none"/>
-  <path d="M26 30 Q40 18 54 30" fill="#5ba4cf" stroke="none"/>
-  <text x="40" y="46" text-anchor="middle" font-size="6.5" fill="#ffffff" font-family="sans-serif">시아치</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="52" width="160" height="38" fill="#5ba4cf" opacity="0.55"/>
+  <rect x="0" y="16" width="40" height="74" fill="#b5a08a" rx="3"/>
+  <rect x="120" y="16" width="40" height="74" fill="#b5a08a" rx="3"/>
+  <path d="M40 38 Q80 12 120 38" fill="#b5a08a" stroke="none"/>
+  <path d="M46 48 Q80 26 114 48" fill="#d4eaf7" stroke="none"/>
+  <text x="80" y="72" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold" font-family="sans-serif">시아치</text>
+  <text x="80" y="14" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">시아치 형성</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>동굴이 반대편까지 뚫리면서 아치 모양의 바위(시아치)가 만들어진다</div>
           </div>
           <div class="step-card" id="card-1-2" draggable="true" data-page="1" data-step="2"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="30" width="80" height="22" fill="#e8c98a"/>
-  <rect x="0" y="38" width="80" height="8" fill="#b5a08a" opacity="0.6"/>
-  <line x1="40" y1="28" x2="42" y2="52" stroke="#8a7060" stroke-width="2" stroke-dasharray="2,1"/>
-  <line x1="25" y1="30" x2="26" y2="52" stroke="#8a7060" stroke-width="1" stroke-dasharray="2,1" opacity="0.5"/>
-  <text x="40" y="16" text-anchor="middle" font-size="7" fill="#555" font-family="sans-serif">균열 발생</text>
-  <path d="M36 20 L40 28" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arr)"/>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="52" width="160" height="38" fill="#e8c98a"/>
+  <rect y="65" width="160" height="14" fill="#b5a08a" opacity="0.5"/>
+  <line x1="80" y1="48" x2="84" y2="90" stroke="#8a7060" stroke-width="3" stroke-dasharray="4,2"/>
+  <line x1="50" y1="52" x2="52" y2="90" stroke="#8a7060" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.4"/>
+  <line x1="110" y1="52" x2="112" y2="90" stroke="#8a7060" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.4"/>
+  <text x="80" y="26" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">지층 균열 발생</text>
+  <path d="M65 38 L80 50" stroke="#e74c3c" stroke-width="2" marker-end="url(#a1)"/>
+  <defs><marker id="a1" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#e74c3c"/></marker></defs>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>지층에 균열이 생기면서 약한 부분이 만들어진다</div>
           </div>
           <div class="step-card" id="card-1-4" draggable="true" data-page="1" data-step="4"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="28" width="80" height="24" fill="#5ba4cf" opacity="0.6"/>
-  <rect x="0" y="10" width="32" height="42" fill="#b5a08a" rx="2"/>
-  <rect x="48" y="10" width="32" height="42" fill="#b5a08a" rx="2"/>
-  <ellipse cx="40" cy="38" rx="8" ry="6" fill="#5ba4cf"/>
-  <rect x="32" y="32" width="16" height="20" fill="#5ba4cf"/>
-  <text x="40" y="8" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">해식동굴 형성</text>
-  <path d="M15 34 Q22 28 30 34" fill="none" stroke="#3a8ab8" stroke-width="1.2" opacity="0.7"/>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="50" width="160" height="40" fill="#5ba4cf" opacity="0.55"/>
+  <rect x="0" y="16" width="55" height="74" fill="#b5a08a" rx="3"/>
+  <rect x="105" y="16" width="55" height="74" fill="#b5a08a" rx="3"/>
+  <ellipse cx="80" cy="72" rx="16" ry="10" fill="#5ba4cf"/>
+  <rect x="64" y="62" width="32" height="28" fill="#5ba4cf"/>
+  <path d="M55 56 Q66 46 72 56" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M88 56 Q94 46 105 56" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.7"/>
+  <text x="80" y="14" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">해식동굴 형성</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>균열을 따라 파도가 집중적으로 파고들어 동굴(해식동)이 형성된다</div>
           </div></div>
@@ -508,66 +604,61 @@ header p{font-size:0.7rem;opacity:0.75;margin-top:2px;}
           <div class="cards-pool" id="bank-2">
           <div class="step-card" id="card-2-4" draggable="true" data-page="2" data-step="4"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#f8f4ee"/>
-  <path d="M5 20 Q20 10 40 20 Q60 30 75 20" fill="none" stroke="#e8c98a" stroke-width="5"/>
-  <path d="M5 28 Q20 18 40 28 Q60 38 75 28" fill="none" stroke="#b5a08a" stroke-width="4" opacity="0.7"/>
-  <path d="M5 35 Q20 25 40 35 Q60 45 75 35" fill="none" stroke="#8a7060" stroke-width="3" opacity="0.5"/>
-  <text x="40" y="10" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">지층 구부러짐</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#faf6f0"/>
+  <path d="M10 36 Q40 20 80 36 Q120 52 150 36" fill="none" stroke="#e8c98a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M10 50 Q40 34 80 50 Q120 66 150 50" fill="none" stroke="#b5a08a" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M10 62 Q40 46 80 62 Q120 78 150 62" fill="none" stroke="#8a7060" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <text x="80" y="16" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">지층 구부러짐</text>
+  <text x="80" y="82" text-anchor="middle" font-size="10" fill="#888" font-family="sans-serif">습곡 구조 형성</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>옆에서 누르는 힘(횡압력)이 계속 작용해 지층이 점차 구부러진다</div>
           </div>
           <div class="step-card" id="card-2-1" draggable="true" data-page="2" data-step="1"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="30" width="80" height="22" fill="#5ba4cf" opacity="0.7"/>
-  <rect x="0" y="40" width="80" height="12" fill="#e8c98a"/>
-  <path d="M5 31 Q20 26 40 31 Q60 26 75 31" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.6"/>
-  <text x="40" y="18" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">모래 퇴적</text>
-  <!-- 화살표 아래 -->
-  <path d="M30 22 L30 28" stroke="#e74c3c" stroke-width="1.5"/>
-  <path d="M50 22 L50 28" stroke="#e74c3c" stroke-width="1.5"/>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="52" width="160" height="38" fill="#5ba4cf" opacity="0.65"/>
+  <rect y="70" width="160" height="20" fill="#e8c98a" opacity="0.8"/>
+  <path d="M10 53 Q40 45 80 53 Q120 45 150 53" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <path d="M40 62 L40 53" stroke="#e74c3c" stroke-width="2"/>
+  <path d="M80 62 L80 53" stroke="#e74c3c" stroke-width="2"/>
+  <path d="M120 62 L120 53" stroke="#e74c3c" stroke-width="2"/>
+  <text x="80" y="26" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">바다 밑 모래 퇴적</text>
+  <text x="80" y="40" text-anchor="middle" font-size="10" fill="#3a8ab8" font-family="sans-serif">오랜 시간 쌓임</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>오랜 시간 바다 밑에 모래가 쌓인다</div>
           </div>
           <div class="step-card" id="card-2-5" draggable="true" data-page="2" data-step="5"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="28" width="80" height="24" fill="#5ba4cf" opacity="0.6"/>
-  <rect x="0" y="4" width="38" height="48" fill="#b5a08a" rx="1"/>
-  <rect x="0" y="4" width="38" height="6" fill="#6ab04c" rx="1"/>
-  <line x1="38" y1="4" x2="38" y2="52" stroke="#8a7060" stroke-width="1.5"/>
-  <path d="M5 30 Q15 26 25 30" fill="none" stroke="#3a8ab8" stroke-width="1.2" opacity="0.7"/>
-  <!-- 바람 선 -->
-  <path d="M44 14 Q54 12 62 14" fill="none" stroke="#90a0b0" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <path d="M46 20 Q56 18 64 20" fill="none" stroke="#90a0b0" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <text x="60" y="10" text-anchor="middle" font-size="6" fill="#90a0b0" font-family="sans-serif">서풍</text>
-  <text x="19" y="50" text-anchor="middle" font-size="6" fill="#ffffff" font-family="sans-serif">수직 절벽</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="52" width="160" height="38" fill="#5ba4cf" opacity="0.55"/>
+  <rect x="0" y="10" width="70" height="80" fill="#b5a08a" rx="2"/>
+  <rect x="0" y="10" width="70" height="10" fill="#6ab04c" rx="2"/>
+  <line x1="70" y1="8" x2="70" y2="90" stroke="#8a7060" stroke-width="2"/>
+  <path d="M10 56 Q30 50 50 56" fill="none" stroke="#3a8ab8" stroke-width="2"/>
+  <path d="M85 28 Q105 24 120 28" fill="none" stroke="#90a0b0" stroke-width="2" stroke-dasharray="5,3"/>
+  <path d="M88 38 Q108 34 123 38" fill="none" stroke="#90a0b0" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="116" y="20" text-anchor="middle" font-size="10" fill="#90a0b0" font-family="sans-serif">서풍↗</text>
+  <text x="35" y="78" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold" font-family="sans-serif">수직 절벽</text>
+  <text x="115" y="72" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">절벽 완성!</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>지층에 금이 가고, 서쪽과 남쪽이 바람·파도의 침식으로 떨어져 나가 수직 절벽이 완성된다</div>
           </div>
           <div class="step-card" id="card-2-3" draggable="true" data-page="2" data-step="3"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#f8f4ee"/>
-  <rect x="10" y="18" width="60" height="8" fill="#e8c98a" rx="2"/>
-  <rect x="10" y="28" width="60" height="6" fill="#b5a08a" rx="1" opacity="0.7"/>
-  <rect x="10" y="36" width="60" height="5" fill="#8a7060" rx="1" opacity="0.5"/>
-  <!-- 왼쪽 화살표 → -->
-  <path d="M2 26 L10 26" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#ra)"/>
-  <!-- 오른쪽 화살표 ← -->
-  <path d="M78 26 L70 26" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#la)"/>
-  <text x="40" y="10" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">횡압력 작용</text>
-  <defs>
-    <marker id="ra" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 Z" fill="#e74c3c"/>
-    </marker>
-    <marker id="la" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-      <path d="M6,0 L0,3 L6,6 Z" fill="#e74c3c"/>
-    </marker>
-  </defs>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#faf6f0"/>
+  <rect x="18" y="30" width="124" height="12" fill="#e8c98a" rx="2"/>
+  <rect x="18" y="46" width="124" height="10" fill="#b5a08a" rx="2" opacity="0.65"/>
+  <rect x="18" y="60" width="124" height="8" fill="#8a7060" rx="2" opacity="0.45"/>
+  <path d="M4 44 L18 44" stroke="#e74c3c" stroke-width="3"/>
+  <path d="M156 44 L142 44" stroke="#e74c3c" stroke-width="3"/>
+  <path d="M14 41 L4 44 L14 47" fill="none" stroke="#e74c3c" stroke-width="2"/>
+  <path d="M146 41 L156 44 L146 47" fill="none" stroke="#e74c3c" stroke-width="2"/>
+  <text x="80" y="16" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">횡압력 작용</text>
+  <text x="80" y="82" text-anchor="middle" font-size="10" fill="#888" font-family="sans-serif">양쪽에서 누르는 힘</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>지층 전체에 옆에서 누르는 강한 힘(횡압력)이 작용한다</div>
           </div></div>
@@ -652,64 +743,60 @@ header p{font-size:0.7rem;opacity:0.75;margin-top:2px;}
           <div class="cards-pool" id="bank-3">
           <div class="step-card" id="card-3-3" draggable="true" data-page="3" data-step="3"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="38" width="80" height="14" fill="#e8c98a"/>
-  <!-- 풀(장애물) -->
-  <rect x="46" y="28" width="4" height="12" fill="#6ab04c"/>
-  <ellipse cx="48" cy="26" rx="6" ry="5" fill="#6ab04c"/>
-  <!-- 모래 쌓임 -->
-  <ellipse cx="52" cy="40" rx="10" ry="4" fill="#e8c98a" opacity="0.8"/>
-  <!-- 바람 화살표 -->
-  <path d="M5 22 L40 22" stroke="#90a0b0" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <path d="M37 19 L40 22 L37 25" fill="none" stroke="#90a0b0" stroke-width="1.5"/>
-  <text x="22" y="12" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">장애물에 쌓임</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="70" width="160" height="20" fill="#e8c98a" opacity="0.7"/>
+  <rect x="90" y="42" width="8" height="30" fill="#6ab04c"/>
+  <ellipse cx="94" cy="38" rx="14" ry="10" fill="#6ab04c"/>
+  <path d="M8 52 Q40 46 78 52" fill="none" stroke="#90a0b0" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <path d="M76 48 L86 52 L76 56" fill="#90a0b0" stroke="none"/>
+  <ellipse cx="104" cy="72" rx="22" ry="6" fill="#e8c98a" opacity="0.9"/>
+  <text x="80" y="18" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">장애물에 모래 쌓임</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>이동하던 모래가 풀이나 지형 등 장애물을 만나면 그 자리에 쌓인다</div>
           </div>
           <div class="step-card" id="card-3-1" draggable="true" data-page="3" data-step="1"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="28" width="80" height="24" fill="#5ba4cf" opacity="0.7"/>
-  <rect x="0" y="42" width="80" height="10" fill="#e8c98a"/>
-  <path d="M5 29 Q20 24 35 29 Q50 24 65 29 Q72 26 78 29" fill="none" stroke="#ffffff" stroke-width="1.5"/>
-  <path d="M30 35 L30 29" stroke="#e74c3c" stroke-width="1.5"/>
-  <path d="M50 35 L50 29" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="40" y="18" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">파도가 모래 운반</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="50" width="160" height="40" fill="#5ba4cf" opacity="0.65"/>
+  <rect y="72" width="160" height="18" fill="#e8c98a" opacity="0.8"/>
+  <path d="M5 51 Q40 43 80 51 Q120 43 155 51" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M40 66 L40 52" stroke="#e74c3c" stroke-width="2.5"/>
+  <path d="M80 66 L80 52" stroke="#e74c3c" stroke-width="2.5"/>
+  <path d="M120 66 L120 52" stroke="#e74c3c" stroke-width="2.5"/>
+  <text x="80" y="24" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">파도·연안류</text>
+  <text x="80" y="38" text-anchor="middle" font-size="10" fill="#3a8ab8" font-family="sans-serif">모래를 해변으로 운반</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>파도와 연안류가 모래를 해변으로 운반해 쌓는다</div>
           </div>
           <div class="step-card" id="card-3-4" draggable="true" data-page="3" data-step="4"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <!-- 사구 실루엣 -->
-  <path d="M0 52 Q20 20 40 18 Q60 16 80 30 L80 52 Z" fill="#e8c98a"/>
-  <path d="M0 52 Q20 30 40 28 Q55 26 70 34" fill="none" stroke="#e8c98a" stroke-width="1" opacity="0.6"/>
-  <!-- 풀 -->
-  <rect x="36" y="14" width="3" height="8" fill="#6ab04c"/>
-  <ellipse cx="37.5" cy="12" rx="5" ry="4" fill="#6ab04c"/>
-  <text x="60" y="16" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">사구 완성</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <path d="M0 90 Q30 32 80 28 Q120 24 160 45 L160 90 Z" fill="#e8c98a"/>
+  <path d="M0 90 Q30 50 80 46 Q110 44 140 55" fill="none" stroke="#c9a880" stroke-width="1.5" opacity="0.6"/>
+  <rect x="73" y="22" width="6" height="14" fill="#6ab04c"/>
+  <ellipse cx="76" cy="18" rx="10" ry="8" fill="#6ab04c"/>
+  <text x="130" y="30" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">사구 완성!</text>
+  <text x="130" y="44" text-anchor="middle" font-size="9" fill="#888" font-family="sans-serif">높이 약 80m</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>모래가 계속 쌓여 높아지면서 큰 모래 언덕(사구)이 완성된다</div>
           </div>
           <div class="step-card" id="card-3-2" draggable="true" data-page="3" data-step="2"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="38" width="80" height="14" fill="#e8c98a"/>
-  <!-- 바람 화살표 -->
-  <path d="M5 20 Q20 16 35 20" fill="none" stroke="#90a0b0" stroke-width="2" stroke-dasharray="3,2"/>
-  <path d="M30 22 L45 22" stroke="#90a0b0" stroke-width="2"/>
-  <path d="M42 19 L45 22 L42 25" fill="none" stroke="#90a0b0" stroke-width="1.5"/>
-  <!-- 모래 점들 -->
-  <circle cx="20" cy="32" r="1.2" fill="#e8c98a"/>
-  <circle cx="30" cy="28" r="1.2" fill="#e8c98a"/>
-  <circle cx="40" cy="25" r="1.2" fill="#e8c98a"/>
-  <circle cx="50" cy="22" r="1.2" fill="#e8c98a"/>
-  <circle cx="60" cy="20" r="1.2" fill="#e8c98a"/>
-  <text x="40" y="10" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">바람에 모래 이동</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="72" width="160" height="18" fill="#e8c98a" opacity="0.7"/>
+  <path d="M8 44 Q40 38 72 44" fill="none" stroke="#90a0b0" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <path d="M10 56 Q42 50 74 56" fill="none" stroke="#90a0b0" stroke-width="2" stroke-dasharray="5,3" opacity="0.7"/>
+  <path d="M72 40 L90 44 L72 48" fill="#90a0b0" stroke="none" opacity="0.8"/>
+  <path d="M74 52 L90 56 L74 60" fill="#90a0b0" stroke="none" opacity="0.6"/>
+  <circle cx="100" cy="38" r="2.5" fill="#e8c98a" opacity="0.9"/>
+  <circle cx="112" cy="32" r="2" fill="#e8c98a" opacity="0.8"/>
+  <circle cx="124" cy="26" r="2.5" fill="#e8c98a" opacity="0.7"/>
+  <circle cx="136" cy="20" r="2" fill="#e8c98a" opacity="0.6"/>
+  <text x="80" y="14" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">바람에 모래 이동</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>해변의 마른 모래가 바람에 날려 육지 쪽으로 이동한다</div>
           </div></div>
@@ -790,62 +877,65 @@ header p{font-size:0.7rem;opacity:0.75;margin-top:2px;}
           <div class="cards-pool" id="bank-4">
           <div class="step-card" id="card-4-3" draggable="true" data-page="4" data-step="3"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="30" width="80" height="22" fill="#5ba4cf" opacity="0.5"/>
-  <!-- 자갈들 (각진) -->
-  <rect x="20" y="34" width="10" height="8" fill="#b5a08a" rx="1" transform="rotate(-15,25,38)"/>
-  <rect x="38" y="32" width="9" height="7" fill="#8a7060" rx="1" transform="rotate(10,42,35)"/>
-  <!-- 충돌 표시 -->
-  <text x="33" y="28" text-anchor="middle" font-size="9" fill="#e74c3c">✕</text>
-  <!-- 파도 -->
-  <path d="M5 31 Q20 26 35 31 Q50 26 65 31" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.7"/>
-  <text x="40" y="14" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">자갈끼리 마찰·충돌</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="52" width="160" height="38" fill="#5ba4cf" opacity="0.5"/>
+  <rect x="38" y="56" width="22" height="16" fill="#b5a08a" rx="3" transform="rotate(-12,49,64)"/>
+  <rect x="72" y="54" width="20" height="15" fill="#8a7060" rx="3" transform="rotate(10,82,61)"/>
+  <rect x="108" y="56" width="18" height="14" fill="#b5a08a" rx="3" transform="rotate(-6,117,63)"/>
+  <text x="62" y="48" font-size="16" fill="#e74c3c" text-anchor="middle">✕</text>
+  <text x="96" y="48" font-size="16" fill="#e74c3c" text-anchor="middle">✕</text>
+  <path d="M8 56 Q40 48 72 56 Q104 48 136 56" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+  <text x="80" y="20" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">자갈끼리 마찰·충돌</text>
+  <text x="80" y="34" text-anchor="middle" font-size="10" fill="#888" font-family="sans-serif">반복될수록 둥글어짐</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>파도가 자갈을 앞뒤로 굴리며 자갈끼리 서로 부딪히고 마찰한다</div>
           </div>
           <div class="step-card" id="card-4-1" draggable="true" data-page="4" data-step="1"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="28" width="80" height="24" fill="#5ba4cf" opacity="0.7"/>
-  <rect x="0" y="4" width="28" height="48" fill="#b5a08a" rx="1"/>
-  <!-- 파도 -->
-  <path d="M28 32 Q38 26 48 32" fill="none" stroke="#ffffff" stroke-width="2"/>
-  <path d="M24 38 Q34 32 44 38" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.7"/>
-  <text x="55" y="16" text-anchor="middle" font-size="6" fill="#555" font-family="sans-serif">파도 침식</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="50" width="160" height="40" fill="#5ba4cf" opacity="0.6"/>
+  <rect x="0" y="10" width="52" height="80" fill="#b5a08a" rx="3"/>
+  <rect x="0" y="10" width="52" height="8" fill="#6ab04c" rx="2"/>
+  <path d="M52 58 Q72 48 90 58" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <path d="M48 66 Q68 56 86 66" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.6"/>
+  <text x="110" y="30" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">파도 침식</text>
+  <text x="110" y="44" text-anchor="middle" font-size="10" fill="#3a8ab8" font-family="sans-serif">절벽 깎아냄</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>파도가 해안 절벽(규암)을 깎아내어 크고 작은 암석 조각이 생긴다</div>
           </div>
           <div class="step-card" id="card-4-4" draggable="true" data-page="4" data-step="4"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="30" width="80" height="22" fill="#5ba4cf" opacity="0.5"/>
-  <!-- 둥근 콩돌들 -->
-  <ellipse cx="15" cy="42" rx="5" ry="3.5" fill="#b5a08a"/>
-  <ellipse cx="25" cy="44" rx="4" ry="3" fill="#8a7060"/>
-  <ellipse cx="34" cy="42" rx="5" ry="3.5" fill="#c9a880"/>
-  <ellipse cx="44" cy="44" rx="4.5" ry="3" fill="#b5a08a"/>
-  <ellipse cx="54" cy="42" rx="5" ry="3.5" fill="#8a7060"/>
-  <ellipse cx="63" cy="44" rx="4" ry="3" fill="#c9a880"/>
-  <ellipse cx="72" cy="42" rx="4.5" ry="3.5" fill="#b5a08a"/>
-  <text x="40" y="18" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">둥근 콩돌 완성</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="54" width="160" height="36" fill="#5ba4cf" opacity="0.45"/>
+  <ellipse cx="18" cy="72" rx="11" ry="7" fill="#b5a08a"/>
+  <ellipse cx="38" cy="75" rx="9" ry="6.5" fill="#8a7060"/>
+  <ellipse cx="57" cy="72" rx="11" ry="7" fill="#c9a880"/>
+  <ellipse cx="76" cy="75" rx="10" ry="6.5" fill="#b5a08a"/>
+  <ellipse cx="96" cy="72" rx="11" ry="7" fill="#8a7060"/>
+  <ellipse cx="116" cy="75" rx="9" ry="6.5" fill="#c9a880"/>
+  <ellipse cx="136" cy="72" rx="10" ry="7" fill="#b5a08a"/>
+  <ellipse cx="152" cy="75" rx="8" ry="6" fill="#8a7060"/>
+  <text x="80" y="22" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">둥근 콩돌 완성!</text>
+  <text x="80" y="38" text-anchor="middle" font-size="10" fill="#888" font-family="sans-serif">오색영롱한 콩돌 해안</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>오랜 마모 끝에 모서리가 사라지고 콩알 모양의 둥근 자갈(콩돌)이 해안에 쌓인다</div>
           </div>
           <div class="step-card" id="card-4-2" draggable="true" data-page="4" data-step="2"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="28" width="80" height="24" fill="#5ba4cf" opacity="0.6"/>
-  <!-- 암석 조각들 -->
-  <rect x="15" y="32" width="7" height="5" fill="#8a7060" rx="1" transform="rotate(-10,18,34)"/>
-  <rect x="28" y="36" width="5" height="4" fill="#8a7060" rx="1" transform="rotate(5,30,38)"/>
-  <rect x="42" y="33" width="6" height="4" fill="#8a7060" rx="1" transform="rotate(-5,45,35)"/>
-  <!-- 화살표 -->
-  <path d="M10 42 Q40 36 70 42" fill="none" stroke="#3a8ab8" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <text x="40" y="16" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">파도·연안류 운반</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="50" width="160" height="40" fill="#5ba4cf" opacity="0.55"/>
+  <rect x="8" y="56" width="16" height="12" fill="#8a7060" rx="2" transform="rotate(-8,16,62)"/>
+  <rect x="42" y="60" width="14" height="10" fill="#8a7060" rx="2" transform="rotate(5,49,65)"/>
+  <rect x="78" y="57" width="16" height="11" fill="#b5a08a" rx="2" transform="rotate(-4,86,62)"/>
+  <rect x="114" y="59" width="14" height="10" fill="#8a7060" rx="2" transform="rotate(6,121,64)"/>
+  <path d="M8 76 Q80 68 152 76" fill="none" stroke="#3a8ab8" stroke-width="2" stroke-dasharray="6,3"/>
+  <path d="M142 72 L152 76 L142 80" fill="#3a8ab8" stroke="none"/>
+  <text x="80" y="24" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">파도·연안류 운반</text>
+  <text x="80" y="38" text-anchor="middle" font-size="10" fill="#3a8ab8" font-family="sans-serif">암석 조각 이동</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>부서진 암석 조각이 파도와 연안류에 실려 해안으로 운반된다</div>
           </div></div>
@@ -926,59 +1016,59 @@ header p{font-size:0.7rem;opacity:0.75;margin-top:2px;}
           <div class="cards-pool" id="bank-5">
           <div class="step-card" id="card-5-3" draggable="true" data-page="5" data-step="3"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="32" width="80" height="20" fill="#5ba4cf" opacity="0.5"/>
-  <rect x="0" y="40" width="80" height="12" fill="#e8c98a"/>
-  <!-- 넓은 모래사장 강조 -->
-  <path d="M0 40 L80 40" stroke="#c9a880" stroke-width="1.5" stroke-dasharray="4,2"/>
-  <text x="40" y="36" text-anchor="middle" font-size="6.5" fill="#ffffff" font-family="sans-serif">넓고 평탄한 해변</text>
-  <text x="40" y="16" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">사빈 형성</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="54" width="160" height="36" fill="#5ba4cf" opacity="0.5"/>
+  <rect y="68" width="160" height="22" fill="#e8c98a"/>
+  <path d="M0 68 L160 68" stroke="#c9a880" stroke-width="2"/>
+  <text x="80" y="62" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold" font-family="sans-serif">넓고 평탄</text>
+  <text x="80" y="22" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">사빈 형성</text>
+  <text x="80" y="36" text-anchor="middle" font-size="10" fill="#3a8ab8" font-family="sans-serif">길이 2km 넓은 해변</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>모래가 계속 쌓이면서 넓고 평탄한 해변(사빈)이 만들어진다</div>
           </div>
           <div class="step-card" id="card-5-1" draggable="true" data-page="5" data-step="1"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="26" width="80" height="26" fill="#5ba4cf" opacity="0.7"/>
-  <rect x="0" y="44" width="80" height="8" fill="#e8c98a" opacity="0.6"/>
-  <!-- 파도 -->
-  <path d="M5 27 Q20 22 35 27 Q50 22 65 27 Q72 24 78 27" fill="none" stroke="#ffffff" stroke-width="1.5"/>
-  <!-- 화살표 (모래 이동 방향) -->
-  <path d="M10 38 L30 38" stroke="#e74c3c" stroke-width="1.5"/>
-  <path d="M27 35 L30 38 L27 41" fill="none" stroke="#e74c3c" stroke-width="1.5"/>
-  <text x="40" y="16" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">파도·연안류 운반</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="48" width="160" height="42" fill="#5ba4cf" opacity="0.65"/>
+  <rect y="72" width="160" height="18" fill="#e8c98a" opacity="0.7"/>
+  <path d="M5 49 Q40 41 80 49 Q120 41 155 49" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M30 64 L50 64" stroke="#e74c3c" stroke-width="2.5"/>
+  <path d="M47 60 L50 64 L47 68" fill="none" stroke="#e74c3c" stroke-width="2.5"/>
+  <text x="80" y="24" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">파도·연안류</text>
+  <text x="80" y="38" text-anchor="middle" font-size="10" fill="#3a8ab8" font-family="sans-serif">모래 알갱이 운반</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>파도와 연안류가 잘게 부서진 모래 알갱이를 해안으로 운반한다</div>
           </div>
           <div class="step-card" id="card-5-4" draggable="true" data-page="5" data-step="4"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <rect x="0" y="34" width="80" height="18" fill="#e8c98a"/>
-  <rect x="0" y="42" width="80" height="3" fill="#c9a880" opacity="0.8"/>
-  <!-- 자동차 간단 표현 -->
-  <rect x="30" y="28" width="22" height="10" fill="#555" rx="2"/>
-  <rect x="33" y="24" width="14" height="7" fill="#777" rx="2"/>
-  <circle cx="34" cy="38" r="3" fill="#333"/>
-  <circle cx="48" cy="38" r="3" fill="#333"/>
-  <text x="40" y="16" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">단단한 천연 비행장</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <rect y="58" width="160" height="32" fill="#e8c98a"/>
+  <rect y="68" width="160" height="4" fill="#c9a880" opacity="0.9"/>
+  <rect x="54" y="40" width="52" height="22" fill="#555" rx="4"/>
+  <rect x="62" y="30" width="36" height="16" fill="#777" rx="4"/>
+  <circle cx="66" cy="63" r="7" fill="#222"/>
+  <circle cx="66" cy="63" r="4" fill="#555"/>
+  <circle cx="100" cy="63" r="7" fill="#222"/>
+  <circle cx="100" cy="63" r="4" fill="#555"/>
+  <text x="80" y="18" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">천연 비행장 완성!</text>
+  <text x="80" y="84" text-anchor="middle" font-size="9" fill="#888" font-family="sans-serif">단단히 다져진 모래</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>모래 입자가 매우 작고 고르게 다져져 썰물 때 단단한 해변이 된다</div>
           </div>
           <div class="step-card" id="card-5-2" draggable="true" data-page="5" data-step="2"
             ondragstart="onStart(event,this)" ontouchstart="onTS(event,this)" ontouchmove="onTM(event)" ontouchend="onTE(event)">
-            <div class="card-illust"><svg viewBox="0 0 80 52" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:80px;height:auto;display:block;">
-  <rect x="0" y="0" width="80" height="52" fill="#d4eaf7"/>
-  <!-- 경사진 수심 표현 -->
-  <path d="M0 20 Q30 22 60 30 L80 34 L80 52 L0 52 Z" fill="#5ba4cf" opacity="0.6"/>
-  <path d="M0 40 Q30 38 60 42 L80 44 L80 52 L0 52 Z" fill="#e8c98a" opacity="0.7"/>
-  <!-- 수심 화살표 -->
-  <path d="M10 22 L10 38" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2,2"/>
-  <path d="M40 26 L40 36" stroke="#ffffff" stroke-width="1" stroke-dasharray="2,2"/>
-  <path d="M65 30 L65 38" stroke="#ffffff" stroke-width="0.8" stroke-dasharray="2,2"/>
-  <text x="40" y="12" text-anchor="middle" font-size="6.5" fill="#555" font-family="sans-serif">얕아질수록 퇴적</text>
+            <div class="card-illust"><svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+  <rect width="160" height="90" fill="#d4eaf7"/>
+  <path d="M0 28 Q50 30 110 46 L160 54 L160 90 L0 90 Z" fill="#5ba4cf" opacity="0.6"/>
+  <path d="M0 62 Q50 58 110 68 L160 72 L160 90 L0 90 Z" fill="#e8c98a" opacity="0.75"/>
+  <line x1="18" y1="30" x2="18" y2="62" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="80" y1="38" x2="80" y2="66" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="140" y1="50" x2="140" y2="70" stroke="#ffffff" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="80" y="16" text-anchor="middle" font-size="11" fill="#1a4a6e" font-weight="bold" font-family="sans-serif">얕아질수록 에너지↓</text>
+  <text x="80" y="28" text-anchor="middle" font-size="10" fill="#3a8ab8" font-family="sans-serif">모래 가라앉아 퇴적</text>
 </svg></div>
             <div class="card-body"><span class="drag-icon">⠿</span>수심이 얕아지면서 파도 에너지가 약해지는 곳에 모래가 가라앉아 쌓인다</div>
           </div></div>
